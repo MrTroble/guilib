@@ -53,14 +53,14 @@ public class NetworkHandler {
             event.getSource().get().setPacketHandled(true);
         }
     }
-    
+
     public void sendTo(final PlayerEntity player, final WriteBuffer buffer) {
-        sendTo(player, buffer.build());
+        sendTo(player, buffer.getBuildedBuffer());
     }
 
     public void sendTo(final PlayerEntity player, final ByteBuffer buf) {
-        final PacketBuffer buffer = new PacketBuffer(
-                Unpooled.copiedBuffer((ByteBuffer) buf.position(0)));
+        final PacketBuffer buffer =
+                new PacketBuffer(Unpooled.copiedBuffer((ByteBuffer) buf.position(0)));
         if (player instanceof ServerPlayerEntity) {
             final ServerPlayerEntity server = (ServerPlayerEntity) player;
             server.connection.send(new SCustomPayloadPlayPacket(channelName, buffer));

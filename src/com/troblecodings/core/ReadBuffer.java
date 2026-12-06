@@ -11,6 +11,7 @@ import java.util.function.Function;
 
 import com.troblecodings.core.interfaces.INetworkSaveable;
 
+import io.netty.buffer.Unpooled;
 import net.minecraft.util.math.BlockPos;
 
 public class ReadBuffer {
@@ -143,6 +144,10 @@ public class ReadBuffer {
             e.printStackTrace();
         }
         return "";
+    }
+
+    public ByteBuffer getCopiedBuffer() {
+        return ByteBuffer.wrap(Unpooled.copiedBuffer(readBuffer).array());
     }
 
 }

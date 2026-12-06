@@ -281,8 +281,7 @@ public final class GuiElements {
         enumerable.setIndex(value);
         final UIEntity middle = new UIEntity();
         final UIEntity hbox = new UIEntity();
-        middle.setInheritWidth(true);
-        middle.setInheritHeight(true);
+        middle.setInherits(true);
 
         final UIButton middleButton = new UIButton("");
         final IntConsumer acceptOr = in -> {
@@ -314,8 +313,7 @@ public final class GuiElements {
         final UIEntity hbox = new UIEntity();
 
         final UIEntity middle = new UIEntity();
-        middle.setInheritWidth(true);
-        middle.setInheritHeight(true);
+        middle.setInherits(true);
 
         final UIButton leftButton = new UIButton("<");
         final UIButton rightButton = new UIButton(">");

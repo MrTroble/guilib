@@ -32,8 +32,7 @@ public final class UIEntity extends UIComponent implements Iterable<UIEntity> {
 
     public UIEntity() {
         this.setVisible(true);
-        this.setInheritHeight(false);
-        this.setInheritWidth(false);
+        this.setInherits(false);
         this.enableHovering = true;
         this.scaleX = 1;
         this.scaleY = 1;
@@ -309,9 +308,9 @@ public final class UIEntity extends UIComponent implements Iterable<UIEntity> {
 
     public static final class MouseEvent {
 
-    	public static int LEFT_MOUSE = 0;
-    	public static int RIGHT_MOUSE = 1;
-    	public static int MIDDLE_MOUSE = 2;
+        public static int LEFT_MOUSE = 0;
+        public static int RIGHT_MOUSE = 1;
+        public static int MIDDLE_MOUSE = 2;
 
         public final double x;
         public final double y;

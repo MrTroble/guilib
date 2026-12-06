@@ -26,6 +26,10 @@ public class DrawInfo {
     public final MatrixStack stack;
     public final float tick;
 
+    public DrawInfo(final MatrixStack stack) {
+        this(0, 0, stack, 0);
+    }
+
     public DrawInfo(final int mouseX, final int mouseY, final MatrixStack stack, final float tick) {
         this.mouseX = mouseX;
         this.mouseY = mouseY;
