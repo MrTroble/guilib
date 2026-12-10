@@ -29,10 +29,11 @@ public class UIColor extends UIComponent {
     public void draw(final DrawInfo info) {
         if (this.visible) {
             info.applyColor();
+            info.disableTexture();
             info.depthOff();
             info.blendOn();
-            final BufferWrapper wrapper = info.builder(GL11.GL_QUADS,
-                    DefaultVertexFormats.POSITION_COLOR);
+            final BufferWrapper wrapper =
+                    info.builder(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
             wrapper.quad(-insets, (int) parent.getWidth() + insets, -insets,
                     (int) parent.getHeight() + insets, this.color);
             info.end();
